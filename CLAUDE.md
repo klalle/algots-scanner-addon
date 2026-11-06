@@ -8,7 +8,7 @@ Ett Bedrock-addon i `addons/scanner`, namnrymd `algot:`. Innehåll:
 - `algot:guard_chicken` (entitet) + `algot:guard_chicken_item` (föremål) + `algot:egg_shot` (projektil), `BP/scripts/guard_chicken.js`: högerklick med föremålet på ett block sätter ut en kyckling som står still (ingen rörelse, knuffas inte). Ägaren sparas som dynamisk egenskap `owner` på entiteten. Var 10:e tick skjuter den ägg (1 hjärta, 1,5 s mellan skott, 14 block, kräver fri sikt) på alla spelare utom ägaren. Kyckling från `/summon` saknar ägare och skjuter på alla. Egen modell/textur (inte vanillas) i `RP/models/entity/guard_chicken.geo.json`.
 - Recept: skanner (järn, glasruta, redstone), jorddörr (2 jord + trädörr). Kod: `BP/scripts/main.js`.
 - Texturerna `scanner_front.png`/`scanner_side.png` är kodgenererade platshållare; Algot kan rita om dem eller göra en modell i Blockbench.
-- Labbservern kör på port **19142** (v6: 19143), så att den inte krockar med de andra addon-servrarna (19132). Ändra i `server/server.properties`; `server.ps1 setup` rör inte portarna.
+- Labbservern kör på standardporten **19132** (v6: 19133), så att den dyker upp under Servrar/LAN i Minecraft. Pistol- och igelkottsservrarna använder samma port: kör bara en server åt gången (`server.ps1 stop` i den andra repot först).
 - Status: laddat och validerat, **inte** provat i spelet än.
 
 Minecraft **Bedrock** addon-projekt (Windows, PowerShell 5.1). Användaren är heltidsutvecklare; sonen är nybörjare och ska kunna följa med. Svara på **svenska**. Kod och identifierare på engelska. Spelets namn och texter på både engelska och svenska (se `docs/07-oversattning.md`).
