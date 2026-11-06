@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+## Projekt: Algots skanner-addon
+Ett Bedrock-addon i `addons/scanner`, namnrymd `algot:`. Innehåll:
+- `algot:scanner`: ett block. Den som lägger ut det blir ägare (sparas som dynamisk egenskap `scanner:owners` i världen). Ägarens högerklick skannar i 1 s och öppnar/stänger alla `algot:dirt_door` inom 5 block. Andra spelare får "Nekad". Smyg + högerklick går igenom (för att kunna bygga mot den).
+- `algot:dirt_door`: ett block som ser ut som jord (vanillans `textures/blocks/dirt`). Läget `algot:open` styr: stängd = hel kub med kollision, öppen = tunn panel (3/16) utan kollision.
+- Recept: skanner (järn, glasruta, redstone), jorddörr (2 jord + ekdörr). Kod: `BP/scripts/main.js`.
+- Texturerna `scanner_front.png`/`scanner_side.png` är kodgenererade platshållare; Algot kan rita om dem eller göra en modell i Blockbench.
+- Status: laddat och validerat, **inte** provat i spelet än.
+
+Minecraft **Bedrock** addon-projekt (Windows, PowerShell 5.1). Användaren är heltidsutvecklare; sonen är nybörjare och ska kunna följa med. Svara på **svenska**. Kod och identifierare på engelska. Spelets namn och texter på både engelska och svenska (se `docs/07-oversattning.md`).
+
+## Gemensam skill (läs först)
+Lärdomar som gäller alla addon-repon ligger i den personliga skillen `bedrock-addons` (källa:
+`C:\Users\karld\OneDrive\Documents\Emil\bedrock-addon-skill`, eget git-repo, länkat till `~\.claude\skills\bedrock-addons`).
+Den är nyare än `docs/` här (bl.a. projektiler, raka skott, granater, servertester, XP-justering med lägen).
+- Läs skillens `SKILL.md` och rätt fil under `reference/` innan du bygger något nytt.
+- Nya verifierade lärdomar som gäller fler addons läggs in i skillen och committas i skill-repot, inte bara här.
+- Repo-specifika saker (namnrymd, vad addonet innehåller) hör hemma i repots egen `CLAUDE.md`.
+- Nytt addon från den här mallen: behåll det här avsnittet i det nya repots `CLAUDE.md`.
+
+## Layout
+- `addons/<namn>/BP` (behavior pack) och `addons/<namn>/RP` (resource pack). Manifest i båda; BP har beroende på RP:s UUID/version.
+- `dev/dev-tools`: endast labbserver (alltid dag, spawn-loggar). Aldrig i `addons/`, aldrig i `.mcaddon`.
+- `templates/`: kopierbara mallar. `docs/`: guider 01-10. `blockbench/`: `.bbmodel`-källor. `tools/`: skript.
+- `server/` och `dist/` är ignorerade av git.
+
+## Kommandon
+```powershell
+.\tools\validate.ps1                  # JSON + manifest-koll (kör efter VARJE redigering)
+.\tools\bump-version.ps1 x.y.z        # version i båda manifest + paketnamn (höj alltid innan test/delning)
+.\tools\build.ps1                     # dist\<addon>.mcaddon
+.\tools\get-server.ps1 -AcceptEula    # hämta Bedrock-server (en gång; kräver användarens EULA-godkännande)
+.\tools\server.ps1 restart            # stop + deploy + start dold (keep-awake)
+Select-String server\server.log -Pattern 'ERROR|WARN|Server started'
+```
+Vänta ~45 s efter `restart` innan du läser loggen.
+
+## Regler jag (Claude) ska följa här
+1. **Läs skillen `bedrock-addons` och `docs/` innan du bygger något nytt** (skillen vinner om de säger olika), särskilt 04 (djur), 05 (script), 06 (hållna föremål), 10 (fällor). Kopiera från `templates/` och från Mojangs `bedrock-samples` (`github.com/Mojang/bedrock-samples`) i stället för att gissa format.
+2. Redigera JSON genom att **skriva hela filen**, aldrig splitta/klippa strängar. Kör `validate.ps1` efteråt.
+3. Använd `bump-version.ps1` för versioner (ett vanligt strängbyte av `[1, 21, 0]` träffade `min_engine_version`).
+4. Alla recept i 1.20+ måste ha `unlock`.
+5. Verifiera mot spelet/loggen, rapportera ärligt vad som är testat och inte. Jag kan inte se spelet: be användaren beskriva eller skicka skärmdump. Använd XP-tricket (docs/06) för att justera poser live.
+6. Kör inga destruktiva git-kommandon (historikomskrivning blockeras). Sätt `user.email` innan första committen om e-post ska döljas.
+7. Fråga innan: nedladdningar (nämn fil/källa/storlek), publicering (GitHub, releaser), ändring av Windows-inställningar. Användaren loggar själv in på GitHub.
+8. Servern ska aldrig lämnas kvar i konstigt tillstånd: flytta världar till `server/worlds_backup/` i stället för att radera.
+9. Commit-meddelanden slutar med `Co-Authored-By: Claude ...`-raden när sessionen kräver det. Små, tydliga commits.
+
+## Viktigaste lärdomarna (detaljer i docs/)
+- Djur spawnar bara i **ny terräng** och i **rätt biom**; börja spawn-regeln utan blockfilter; jämför med Mojangs (kyckling = vikt 10, flock 2-4). Logga med dev-tools.
+- Servern dör om datorn somnar (watchdog) → `server.ps1 bg/restart` använder `keep-awake.ps1`.
+- Klienten cachar paket per version → höj versionen vid varje test/delning; ha versionen i paketnamnet.
+- `.mcaddon` = zip av två `.mcpack` med `/` i sökvägarna (inte `Compress-Archive`). Android: Cx File Explorer.
+- Egen sköld "blockering" finns inte i JSON; gör det i skript. Hållna föremål: kopiera trident/shield-attachable och tuna poser med `query.player_level` (max ~24 000, `/xp` lägger till).
+- `/locate biome` finns inte i Bedrock. Seed ur `level.dat`.
+- Marketplace kräver partneransökan; genererade texturer är platshållare → gör figurer i Blockbench.
+
+## Blockbench
+Användaren gör modeller/texturer/animationer själv i Blockbench (Bedrock Entity-format) och exporterar in i `addons/<namn>/RP/...` (se docs/08). Jag skriver BP-sidan och klientdefinitionen och kontrollerar att identifier, texturväg och animationsnamn matchar. Be om en `.bbmodel` eller exporterade filer, och verifiera i spelet.

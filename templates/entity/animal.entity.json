@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ns:NAME",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/NAME" },
+      "geometry": { "default": "geometry.ns.NAME" },
+      "animations": { "walk": "animation.ns.NAME.walk" },
+      "scripts": { "animate": [{ "walk": "query.modified_move_speed" }] },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#5b4636", "overlay_color": "#d9c7a3" }
+    }
+  }
+}

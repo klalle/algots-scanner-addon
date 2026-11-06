@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ns:NAME",
+      "menu_category": { "category": "construction" }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ns.NAME",
+      "minecraft:material_instances": {
+        "*": { "texture": "ns_NAME", "render_method": "opaque" }
+      },
+      "minecraft:collision_box": { "origin": [-8, 0, -8], "size": [16, 1, 16] },
+      "minecraft:selection_box": { "origin": [-8, 0, -8], "size": [16, 7, 16] },
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 1.5 },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

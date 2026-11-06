@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "algot:dirt_door",
+      "menu_category": { "category": "construction" },
+      "states": {
+        "algot:open": [false, true]
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 1 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 5 },
+      "minecraft:map_color": "#866043",
+      "minecraft:material_instances": {
+        "*": { "texture": "algot_dirt_door", "render_method": "alpha_test" }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('algot:open') == true",
+        "components": {
+          "minecraft:geometry": "geometry.algot_dirt_door_open",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": { "origin": [-8, 0, -8], "size": [16, 16, 3] }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+dist/
+*.mcaddon
+*.mcpack
+.env
+server/
+Thumbs.db
+desktop.ini
+.DS_Store
+# Blockbench: behåll .bbmodel-källorna, ignorera tillfälliga exporter
+blockbench/export/

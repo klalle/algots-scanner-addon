@@ -1,0 +1,7 @@
+tile.algot:scanner.name=Skanner
+tile.algot:dirt_door.name=Jorddörr
+algot.scanner.scanning=§bSkannar...
+algot.scanner.opened=§aGodkänd: dörren öppnas
+algot.scanner.closed=§aGodkänd: dörren stängs
+algot.scanner.denied=§cNekad: bara ägaren kan använda skannern
+algot.scanner.no_door=§eIngen jorddörr inom 5 block

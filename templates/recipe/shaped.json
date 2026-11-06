@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "ns:NAME" },
+    "tags": ["crafting_table"],
+    "pattern": ["AAA", "ABA", "AAA"],
+    "key": {
+      "A": { "item": "minecraft:stick" },
+      "B": { "item": "minecraft:planks" }
+    },
+    "unlock": [{ "item": "minecraft:stick" }],
+    "result": { "item": "ns:NAME", "count": 1 }
+  }
+}

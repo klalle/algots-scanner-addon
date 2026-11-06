@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "algot:scanner",
+      "menu_category": { "category": "equipment" }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 3 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 20 },
+      "minecraft:light_emission": 7,
+      "minecraft:map_color": "#3b4a52",
+      "minecraft:material_instances": {
+        "*": { "texture": "algot_scanner_front", "render_method": "opaque" },
+        "up": { "texture": "algot_scanner_side", "render_method": "opaque" },
+        "down": { "texture": "algot_scanner_side", "render_method": "opaque" }
+      }
+    }
+  }
+}

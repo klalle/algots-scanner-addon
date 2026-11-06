@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ns:NAME",
+      "materials": { "default": "entity_alphatest", "enchanted": "entity_alphatest_glint" },
+      "textures": { "default": "textures/attachables/NAME", "enchanted": "textures/misc/enchanted_item_glint" },
+      "geometry": { "default": "geometry.ns.NAME" },
+      "animations": {
+        "wield": "controller.animation.ns.NAME.wield",
+        "first_person": "animation.ns.NAME.first_person",
+        "third_person": "animation.ns.NAME.third_person"
+      },
+      "scripts": { "animate": ["wield"] },
+      "render_controllers": ["controller.render.item_default"]
+    }
+  }
+}

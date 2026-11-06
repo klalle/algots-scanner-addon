@@ -1,0 +1,13 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "ns:NAME" },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "minecraft:book" },
+      { "item": "minecraft:stick" }
+    ],
+    "unlock": [{ "item": "minecraft:stick" }],
+    "result": { "item": "ns:NAME" }
+  }
+}
