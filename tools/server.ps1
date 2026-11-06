@@ -73,11 +73,21 @@ switch ($Command) {
   }
   'bg' {
     if (Get-Process bedrock_server -ErrorAction SilentlyContinue) { throw 'Servern kör redan. Använd: .\tools\server.ps1 restart' }
-    $p = Start-Process "$srv\bedrock_server.exe" -WorkingDirectory $srv -PassThru -WindowStyle Hidden `
-      -RedirectStandardOutput "$srv\server.log" -RedirectStandardError "$srv\server.err"
+    # Startas via WMI (Win32_Process.Create), inte Start-Process: då är servern inte ett barn till terminalen/appen
+    # som körde skriptet. Förut dog servern när Claude-appen uppdaterade sig och stängde allt den startat.
+    $hidden = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ ShowWindow = [uint16]0 }
+    $cmd = "cmd.exe /c `"`"$srv\bedrock_server.exe`" > `"$srv\server.log`" 2> `"$srv\server.err`"`""
+    $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = $srv; ProcessStartupInformation = $hidden }
+    if ($r.ReturnValue -ne 0) { throw "Kunde inte starta servern (Win32_Process.Create gav $($r.ReturnValue))" }
+    $p = $null
+    for ($i = 0; $i -lt 20 -and -not $p; $i++) { Start-Sleep -Milliseconds 250; $p = Get-Process bedrock_server -ErrorAction SilentlyContinue | Select-Object -First 1 }
+    if (-not $p) { throw 'Servern startade inte (se server\server.err)' }
     # Datorn får inte somna medan servern kör (sömn ger en falsk "hang" i Minecrafts watchdog som stänger servern).
-    Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile', '-File', "$PSScriptRoot\keep-awake.ps1", '-ProcessId', $p.Id
-    Write-Host "Servern startad (PID $($p.Id)). Logg: server\server.log"
+    # -ExecutionPolicy Bypass gäller bara den här processen (ingen systeminställning ändras). Utan den stoppade Windows
+    # skriptet direkt ("running scripts is disabled"), så keep-awake har aldrig körts tidigare.
+    $awake = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSScriptRoot\keep-awake.ps1`" -ProcessId $($p.Id)"
+    Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $awake; ProcessStartupInformation = $hidden } | Out-Null
+    Write-Host "Servern startad (PID $($p.Id)), fristående från terminalen. Logg: server\server.log"
   }
   'stop' {
     Get-Process bedrock_server -ErrorAction SilentlyContinue | Stop-Process -Force
