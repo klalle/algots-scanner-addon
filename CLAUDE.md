@@ -3,7 +3,7 @@
 ## Projekt: Algots skanner-addon
 Ett Bedrock-addon i `addons/scanner`, namnrymd `algot:`. Innehåll:
 - `algot:scanner`: ett block. Den som lägger ut det blir ägare (sparas som dynamisk egenskap `scanner:owners` i världen). Ägarens högerklick skannar i 1 s och öppnar/stänger alla `algot:dirt_door` inom 5 block. Andra spelare får "Nekad". Smyg + högerklick går igenom (för att kunna bygga mot den).
-- `algot:dirt_door`: ett block som ser ut som jord (vanillans `textures/blocks/dirt`). Läget `algot:open` styr: stängd = hel kub med kollision, öppen = tunn panel (3/16) utan kollision.
+- `algot:dirt_door`: ett block som ser ut som jord (vanillans `textures/blocks/dirt`). Läget `algot:open` styr: stängd = hel kub med kollision, öppen = tunn panel (3/16) längs sidan av rutan, med kollision, så att man kan gå in bakom den (som en riktig dörr som svängts upp). Panelens sida följer `minecraft:cardinal_direction` (placeringsriktning); vilken kant som blir gångar är inte provat i spelet. Bygg dörren två block hög.
 - Recept: skanner (järn, glasruta, redstone), jorddörr (2 jord + trädörr). Kod: `BP/scripts/main.js`.
 - Texturerna `scanner_front.png`/`scanner_side.png` är kodgenererade platshållare; Algot kan rita om dem eller göra en modell i Blockbench.
 - Labbservern kör på port **19142** (v6: 19143), så att den inte krockar med de andra addon-servrarna (19132). Ändra i `server/server.properties`; `server.ps1 setup` rör inte portarna.

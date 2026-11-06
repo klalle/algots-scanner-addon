@@ -3,26 +3,157 @@
   "minecraft:block": {
     "description": {
       "identifier": "algot:dirt_door",
-      "menu_category": { "category": "construction" },
+      "menu_category": {
+        "category": "construction"
+      },
       "states": {
-        "algot:open": [false, true]
+        "algot:open": [
+          false,
+          true
+        ]
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
       }
     },
     "components": {
-      "minecraft:destructible_by_mining": { "seconds_to_destroy": 1 },
-      "minecraft:destructible_by_explosion": { "explosion_resistance": 5 },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 5
+      },
       "minecraft:map_color": "#866043",
       "minecraft:material_instances": {
-        "*": { "texture": "algot_dirt_door", "render_method": "alpha_test" }
+        "*": {
+          "texture": "algot_dirt_door",
+          "render_method": "alpha_test"
+        }
       }
     },
     "permutations": [
       {
-        "condition": "query.block_state('algot:open') == true",
+        "condition": "query.block_state('algot:open') == true && query.block_state('minecraft:cardinal_direction') == 'north'",
         "components": {
-          "minecraft:geometry": "geometry.algot_dirt_door_open",
-          "minecraft:collision_box": false,
-          "minecraft:selection_box": { "origin": [-8, 0, -8], "size": [16, 16, 3] }
+          "minecraft:geometry": "geometry.algot_dirt_door_open_north",
+          "minecraft:collision_box": {
+            "origin": [
+              5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('algot:open') == true && query.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:geometry": "geometry.algot_dirt_door_open_south",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('algot:open') == true && query.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:geometry": "geometry.algot_dirt_door_open_east",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('algot:open') == true && query.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:geometry": "geometry.algot_dirt_door_open_west",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
         }
       }
     ]
