@@ -6,6 +6,7 @@ Ett Bedrock-addon i `addons/scanner`, namnrymd `algot:`. Innehåll:
 - `algot:dirt_door`: ett block som ser ut som jord (vanillans `textures/blocks/dirt`). Läget `algot:open` styr: stängd = hel kub med kollision, öppen = tunn panel (3/16) utan kollision.
 - Recept: skanner (järn, glasruta, redstone), jorddörr (2 jord + trädörr). Kod: `BP/scripts/main.js`.
 - Texturerna `scanner_front.png`/`scanner_side.png` är kodgenererade platshållare; Algot kan rita om dem eller göra en modell i Blockbench.
+- Labbservern kör på port **19142** (v6: 19143), så att den inte krockar med de andra addon-servrarna (19132). Ändra i ;  rör inte portarna.
 - Status: laddat och validerat, **inte** provat i spelet än.
 
 Minecraft **Bedrock** addon-projekt (Windows, PowerShell 5.1). Användaren är heltidsutvecklare; sonen är nybörjare och ska kunna följa med. Svara på **svenska**. Kod och identifierare på engelska. Spelets namn och texter på både engelska och svenska (se `docs/07-oversattning.md`).
