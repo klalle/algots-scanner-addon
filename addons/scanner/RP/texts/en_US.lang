@@ -12,3 +12,6 @@ algot.cam.need_card=§cYou need a keycard to start the footage
 algot.cam.no_camera=§eNo security camera within 64 blocks
 algot.cam.watching=§bCamera feed - sneak to stop
 algot.cam.ended=§7The footage ended
+item.algot:guard_chicken_item.name=Guard Chicken
+entity.algot:guard_chicken.name=Guard Chicken
+entity.algot:egg_shot.name=Egg Shot

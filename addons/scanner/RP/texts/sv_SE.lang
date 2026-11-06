@@ -12,3 +12,6 @@ algot.cam.need_card=§cDu behöver ett nyckelkort för att starta filmen
 algot.cam.no_camera=§eIngen övervakningskamera inom 64 block
 algot.cam.watching=§bKamerabild - smyg för att sluta titta
 algot.cam.ended=§7Filmen är slut
+item.algot:guard_chicken_item.name=Vaktkyckling
+entity.algot:guard_chicken.name=Vaktkyckling
+entity.algot:egg_shot.name=Äggskott

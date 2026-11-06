@@ -4,6 +4,9 @@
   "texture_data": {
     "algot_keycard": {
       "textures": "textures/items/keycard"
+    },
+    "algot_guard_chicken": {
+      "textures": "textures/items/guard_chicken"
     }
   }
 }
