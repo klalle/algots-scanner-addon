@@ -6,7 +6,7 @@
     "ingredients": [
       { "item": "minecraft:dirt" },
       { "item": "minecraft:dirt" },
-      { "item": "minecraft:oak_door" }
+      { "item": "minecraft:wooden_door" }
     ],
     "unlock": [{ "item": "minecraft:dirt" }],
     "result": { "item": "algot:dirt_door", "count": 1 }
