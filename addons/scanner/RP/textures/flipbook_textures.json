@@ -1,0 +1,8 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/tv_on",
+    "atlas_tile": "algot_tv_on",
+    "ticks_per_frame": 4,
+    "blend_frames": false
+  }
+]

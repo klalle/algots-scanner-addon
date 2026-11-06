@@ -4,8 +4,26 @@
   "padding": 8,
   "num_mip_levels": 4,
   "texture_data": {
-    "algot_scanner_front": { "textures": "textures/blocks/scanner_front" },
-    "algot_scanner_side": { "textures": "textures/blocks/scanner_side" },
-    "algot_dirt_door": { "textures": "textures/blocks/dirt" }
+    "algot_scanner_front": {
+      "textures": "textures/blocks/scanner_front"
+    },
+    "algot_scanner_side": {
+      "textures": "textures/blocks/scanner_side"
+    },
+    "algot_dirt_door": {
+      "textures": "textures/blocks/dirt"
+    },
+    "algot_camera": {
+      "textures": "textures/blocks/camera"
+    },
+    "algot_tv_frame": {
+      "textures": "textures/blocks/tv_frame"
+    },
+    "algot_tv_off": {
+      "textures": "textures/blocks/tv_off"
+    },
+    "algot_tv_on": {
+      "textures": "textures/blocks/tv_on"
+    }
   }
 }

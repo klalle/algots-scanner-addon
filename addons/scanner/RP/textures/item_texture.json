@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "scanner",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "algot_keycard": {
+      "textures": "textures/items/keycard"
+    }
+  }
+}
