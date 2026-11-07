@@ -57,19 +57,19 @@ world.afterEvents.playerBreakBlock.subscribe((ev) => {
   }
 });
 
-function findNearestCamera(dimId, from) {
-  let best = null;
-  let bestD = RANGE * RANGE;
+// Alla kameror inom RANGE från `from`, närmast först (samma ordning varje gång).
+function listCameras(dimId, from) {
+  const out = [];
   for (const c of Object.values(loadCams())) {
     if (c.dim !== dimId) continue;
     const d = (c.x - from.x) ** 2 + (c.y - from.y) ** 2 + (c.z - from.z) ** 2;
-    if (d > bestD) continue;
+    if (d > RANGE * RANGE) continue;
     const b = world.getDimension(c.dim).getBlock(c);
     if (b?.typeId !== CAMERA) continue; // saknas (borta eller ej laddad)
-    best = b;
-    bestD = d;
+    out.push({ b, d, k: posKey(c.dim, c) });
   }
-  return best;
+  out.sort((a, b) => a.d - b.d || (a.k < b.k ? -1 : 1));
+  return out.map((o) => o.b);
 }
 
 function setTv(tv, on) {
@@ -81,24 +81,69 @@ function setTv(tv, on) {
   }
 }
 
-function startWatching(player, tvBlock, camBlock) {
-  stopWatching(player, false);
+// Visa kamera nummer w.idx (räknas runt) i spelarens vy.
+function showCamera(player, w) {
+  const cams = listCameras(w.tv.dim, w.tv);
+  if (cams.length === 0) {
+    player.onScreenDisplay.setActionBar({ translate: "algot.cam.no_camera" });
+    stopWatching(player, false);
+    return;
+  }
+  w.idx = ((w.idx % cams.length) + cams.length) % cams.length;
+  const camBlock = cams[w.idx];
   const dir = DIRS[camBlock.permutation.getState("minecraft:cardinal_direction")] ?? DIRS.north;
   const c = camBlock.location;
   const eye = { x: c.x + 0.5 + dir.x * 0.6, y: c.y + 0.65, z: c.z + 0.5 + dir.z * 0.6 };
   const look = { x: eye.x + dir.x * 8, y: eye.y - 1.5, z: eye.z + dir.z * 8 };
   player.camera.setCamera("minecraft:free", { location: eye, facingLocation: look });
+  player.onScreenDisplay.setActionBar({
+    translate: "algot.cam.watching",
+    with: [String(w.idx + 1), String(cams.length)],
+  });
+}
+
+function startWatching(player, tvBlock) {
+  stopWatching(player, false);
+  const tv = { dim: tvBlock.dimension.id, x: tvBlock.location.x, y: tvBlock.location.y, z: tvBlock.location.z };
+  const w = { player, tv, tvKey: posKey(tv.dim, tv), idx: 0, held: false, end: system.currentTick + WATCH_TICKS };
+  showCamera(player, w);
   try {
     player.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement, false);
   } catch (e) {
     console.warn(`cameras: kunde inte låsa rörelse ${e}`);
   }
-  const tv = { dim: tvBlock.dimension.id, x: tvBlock.location.x, y: tvBlock.location.y, z: tvBlock.location.z };
   setTv(tv, true);
-  watchers.set(player.id, { player, tv, tvKey: posKey(tv.dim, tv), end: system.currentTick + WATCH_TICKS });
-  player.onScreenDisplay.setActionBar({ translate: "algot.cam.watching" });
+  watchers.set(player.id, w);
   player.playSound("random.click");
 }
+
+// Pilar / styrspak / vänster-höger på plattan byter kamera: höger eller framåt = nästa, vänster eller bakåt = förra.
+let loggedInput = false;
+system.runInterval(() => {
+  for (const w of [...watchers.values()]) {
+    try {
+      const v = w.player.inputInfo.getMovementVector();
+      const big = Math.max(Math.abs(v.x), Math.abs(v.y));
+      if (big < 0.3) {
+        w.held = false;
+        continue;
+      }
+      if (w.held || big < 0.5) continue;
+      w.held = true;
+      if (!loggedInput) {
+        loggedInput = true;
+        console.warn(`cameras: rörelseinmatning syns under låsning (${v.x.toFixed(2)}, ${v.y.toFixed(2)})`);
+      }
+      const step = Math.abs(v.x) >= Math.abs(v.y) ? (v.x > 0 ? 1 : -1) : v.y > 0 ? 1 : -1;
+      w.idx += step;
+      w.end = system.currentTick + WATCH_TICKS; // förläng tiden när man byter
+      showCamera(w.player, w);
+      w.player.playSound("random.click");
+    } catch (e) {
+      console.warn(`cameras: byte av kamera ${e}`);
+    }
+  }
+}, 1);
 
 function stopWatching(player, message = true) {
   const w = watchers.get(player.id);
@@ -131,12 +176,11 @@ world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
         player.playSound("note.bass");
         return;
       }
-      const cam = findNearestCamera(tv.dimension.id, tv.location);
-      if (!cam) {
+      if (listCameras(tv.dimension.id, tv.location).length === 0) {
         player.onScreenDisplay.setActionBar({ translate: "algot.cam.no_camera" });
         return;
       }
-      startWatching(player, tv, cam);
+      startWatching(player, tv);
     } catch (e) {
       console.warn(`cameras: fel ${e}`);
       stopWatching(player, false);
