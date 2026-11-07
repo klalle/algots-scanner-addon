@@ -22,3 +22,5 @@ algot.cam.not_linked=§eIngen kamera är kopplad. Klicka på en kamera med nycke
 algot.cam.gone=§eEn kopplad kamera finns inte längre och kopplades bort
 tile.algot:laser.name=Laser
 tile.algot:spring.name=Fjäder
+tile.algot:soap.name=Diskmedel
+algot.soap.slipped=§eDu halkade på diskmedlet!

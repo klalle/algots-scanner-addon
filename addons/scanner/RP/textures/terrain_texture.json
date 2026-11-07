@@ -30,6 +30,9 @@
     },
     "algot_spring": {
       "textures": "textures/blocks/spring"
+    },
+    "algot_soap": {
+      "textures": "textures/blocks/soap"
     }
   }
 }

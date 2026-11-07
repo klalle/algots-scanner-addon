@@ -22,3 +22,5 @@ algot.cam.not_linked=§eNo camera linked. Click a camera with the keycard, then 
 algot.cam.gone=§eA linked camera is gone and was unlinked
 tile.algot:laser.name=Laser
 tile.algot:spring.name=Spring
+tile.algot:soap.name=Dish Soap
+algot.soap.slipped=§eYou slipped on the dish soap!
