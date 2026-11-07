@@ -105,7 +105,7 @@ function showCamera(player, w) {
 function startWatching(player, tvBlock) {
   stopWatching(player, false);
   const tv = { dim: tvBlock.dimension.id, x: tvBlock.location.x, y: tvBlock.location.y, z: tvBlock.location.z };
-  const w = { player, tv, tvKey: posKey(tv.dim, tv), idx: 0, held: false, end: system.currentTick + WATCH_TICKS };
+  const w = { player, tv, tvKey: posKey(tv.dim, tv), idx: 0, held: false, vision: {}, end: system.currentTick + WATCH_TICKS };
   showCamera(player, w);
   try {
     player.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement, false);
@@ -117,30 +117,42 @@ function startWatching(player, tvBlock) {
   player.playSound("random.click");
 }
 
-// Pilar / styrspak / vänster-höger på plattan byter kamera: höger eller framåt = nästa, vänster eller bakåt = förra.
+// Mörkersyn och vattensyn (conduit power) medan man tittar. Vi tar bara bort det vi själva la till.
+const VISION = ["night_vision", "conduit_power"];
+
+function applyVision(w) {
+  for (const id of VISION) {
+    const e = w.player.getEffect(id);
+    if (!(id in w.vision)) w.vision[id] = !e; // true = vi la till den (spelaren hade den inte själv)
+    if (!w.vision[id]) continue;
+    if (!e || e.duration < 300) w.player.addEffect(id, 400, { amplifier: 0, showParticles: false });
+  }
+}
+
+// W (framåt, styrspaken framåt på plattan) byter till nästa kamera.
 let loggedInput = false;
 system.runInterval(() => {
+  const tick = system.currentTick;
   for (const w of [...watchers.values()]) {
     try {
+      if (tick % 5 === 0) applyVision(w);
       const v = w.player.inputInfo.getMovementVector();
-      const big = Math.max(Math.abs(v.x), Math.abs(v.y));
-      if (big < 0.3) {
+      if (v.y < 0.3) {
         w.held = false;
         continue;
       }
-      if (w.held || big < 0.5) continue;
+      if (w.held || v.y < 0.5) continue;
       w.held = true;
       if (!loggedInput) {
         loggedInput = true;
         console.warn(`cameras: rörelseinmatning syns under låsning (${v.x.toFixed(2)}, ${v.y.toFixed(2)})`);
       }
-      const step = Math.abs(v.x) >= Math.abs(v.y) ? (v.x > 0 ? 1 : -1) : v.y > 0 ? 1 : -1;
-      w.idx += step;
-      w.end = system.currentTick + WATCH_TICKS; // förläng tiden när man byter
+      w.idx += 1;
+      w.end = tick + WATCH_TICKS; // förläng tiden när man byter
       showCamera(w.player, w);
       w.player.playSound("random.click");
     } catch (e) {
-      console.warn(`cameras: byte av kamera ${e}`);
+      console.warn(`cameras: ${e}`);
     }
   }
 }, 1);
@@ -149,6 +161,13 @@ function stopWatching(player, message = true) {
   const w = watchers.get(player.id);
   if (!w) return;
   watchers.delete(player.id);
+  for (const id of VISION) {
+    try {
+      if (w.vision[id]) player.removeEffect(id);
+    } catch {
+      /* spelaren kan vara borta */
+    }
+  }
   try {
     player.camera.clear();
     player.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement, true);
