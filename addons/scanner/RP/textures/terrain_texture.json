@@ -27,6 +27,9 @@
     },
     "algot_laser": {
       "textures": "textures/blocks/laser"
+    },
+    "algot_spring": {
+      "textures": "textures/blocks/spring"
     }
   }
 }
