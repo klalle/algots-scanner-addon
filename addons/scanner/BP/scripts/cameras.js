@@ -9,6 +9,8 @@ const TV = "algot:tv";
 const CARD = "algot:keycard";
 const RANGE = 64;
 const WATCH_TICKS = 20 * 20;
+const PAN_SPEED = 2.5; // grader per tick medan A/D hålls
+const PAN_MAX = 90; // högst så här långt åt varje håll från kamerans grundriktning
 const KEY = "scanner:cameras";
 
 // Kamerans lins pekar åt blockets cardinal_direction (samma håll som modellen).
@@ -93,13 +95,23 @@ function showCamera(player, w) {
   const camBlock = cams[w.idx];
   const dir = DIRS[camBlock.permutation.getState("minecraft:cardinal_direction")] ?? DIRS.north;
   const c = camBlock.location;
-  const eye = { x: c.x + 0.5 + dir.x * 0.6, y: c.y + 0.65, z: c.z + 0.5 + dir.z * 0.6 };
-  const look = { x: eye.x + dir.x * 8, y: eye.y - 1.5, z: eye.z + dir.z * 8 };
-  player.camera.setCamera("minecraft:free", { location: eye, facingLocation: look });
+  w.eye = { x: c.x + 0.5 + dir.x * 0.6, y: c.y + 0.65, z: c.z + 0.5 + dir.z * 0.6 };
+  w.dir = dir;
+  w.pan = 0; // varje kamera börjar rakt fram
+  aimCamera(player, w);
   player.onScreenDisplay.setActionBar({
     translate: "algot.cam.watching",
     with: [String(w.idx + 1), String(cams.length)],
   });
+}
+
+// Sätt kameran vid w.eye, vriden w.pan grader (positivt = åt höger) från kamerans grundriktning.
+function aimCamera(player, w) {
+  const a = (w.pan * Math.PI) / 180;
+  const dx = w.dir.x * Math.cos(a) - w.dir.z * Math.sin(a);
+  const dz = w.dir.x * Math.sin(a) + w.dir.z * Math.cos(a);
+  const look = { x: w.eye.x + dx * 8, y: w.eye.y - 1.5, z: w.eye.z + dz * 8 };
+  player.camera.setCamera("minecraft:free", { location: w.eye, facingLocation: look });
 }
 
 function startWatching(player, tvBlock) {
@@ -137,6 +149,13 @@ system.runInterval(() => {
     try {
       if (tick % 5 === 0) applyVision(w);
       const v = w.player.inputInfo.getMovementVector();
+      // A / D (vänster/höger) vrider kameran medan man håller knappen.
+      if (Math.abs(v.x) > 0.3 && Math.abs(v.x) > Math.abs(v.y)) {
+        w.pan = Math.max(-PAN_MAX, Math.min(PAN_MAX, w.pan + Math.sign(v.x) * PAN_SPEED));
+        w.end = tick + WATCH_TICKS;
+        aimCamera(w.player, w);
+        continue;
+      }
       if (v.y < 0.3) {
         w.held = false;
         continue;
