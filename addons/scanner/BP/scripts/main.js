@@ -1,6 +1,7 @@
 import { world, system } from "@minecraft/server";
 import "./cameras.js";
 import "./guard_chicken.js";
+import "./laser.js";
 
 // Skannern (algot:scanner) har en ägare: den som la ut den.
 // Högerklick av ägaren skannar och öppnar/stänger alla jorddörrar (algot:dirt_door) inom RADIUS block.

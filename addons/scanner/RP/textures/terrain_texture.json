@@ -24,6 +24,9 @@
     },
     "algot_tv_on": {
       "textures": "textures/blocks/tv_on"
+    },
+    "algot_laser": {
+      "textures": "textures/blocks/laser"
     }
   }
 }

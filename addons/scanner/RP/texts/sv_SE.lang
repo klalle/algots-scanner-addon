@@ -20,3 +20,4 @@ algot.cam.linked=§aKameran är kopplad till TV:n (%s kopplade)
 algot.cam.unlinked=§eAlla kameror är bortkopplade från TV:n
 algot.cam.not_linked=§eIngen kamera är kopplad. Klicka på en kamera med nyckelkortet och sedan på TV:n
 algot.cam.gone=§eEn kopplad kamera finns inte längre och kopplades bort
+tile.algot:laser.name=Laser

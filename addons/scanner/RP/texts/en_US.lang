@@ -20,3 +20,4 @@ algot.cam.linked=§aCamera linked to the TV (%s linked)
 algot.cam.unlinked=§eAll cameras unlinked from this TV
 algot.cam.not_linked=§eNo camera linked. Click a camera with the keycard, then the TV
 algot.cam.gone=§eA linked camera is gone and was unlinked
+tile.algot:laser.name=Laser
