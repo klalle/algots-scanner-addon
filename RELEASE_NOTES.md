@@ -1,0 +1,42 @@
+# Scanner addon v0.7.0
+
+First release. This is an early version: some features have not been fully tested in game yet.
+
+## Install
+- **Windows / Android / iOS:** download `scanner.mcaddon` from [Releases](https://github.com/klalle/algots-scanner-addon/releases/latest) and open it with Minecraft.
+- Create a new world, and enable both **Scanner BP** (behavior pack) and **Scanner RP** (resource pack). No experiments are needed.
+- Requires an up-to-date Minecraft Bedrock (1.26 or newer).
+
+**Svenska:** ladda ner `scanner.mcaddon`, öppna den med Minecraft, skapa en ny värld och aktivera både beteendepaketet och resurspaketet.
+
+### Android tip
+On some Android devices (for example Samsung tablets), tapping the downloaded file does not offer Minecraft, only Google apps. If that happens:
+1. Install [Cx File Explorer](https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer) from Google Play.
+2. Open the Downloads folder in Cx File Explorer and tap `scanner.mcaddon`.
+3. Choose **Minecraft** when asked which app to open it with.
+
+## What is in it
+| Name (EN / SV) | ID | What it does |
+|---|---|---|
+| Scanner / Skanner | `algot:scanner` | Right-click it (only the player who placed it) to open or close all Dirt Doors within 5 blocks |
+| Dirt Door / Jorddörr | `algot:dirt_door` | Looks like a dirt block, swings open when scanned. Build it two blocks high |
+| Security Camera, TV, Keycard / Övervakningskamera, TV, Nyckelkort | `algot:security_camera`, `algot:tv`, `algot:keycard` | Click a camera with the keycard, then the TV, to link them. Click the TV with the keycard to watch. W = next camera, A/D = turn, sneak = stop |
+| Guard Chicken / Vaktkyckling | `algot:guard_chicken_item` | Stands still and shoots eggs at every player except the one who placed it |
+| Laser | `algot:laser` | Sets anyone crossing the red beam on fire (not the owner) |
+| Spring / Fjäder | `algot:spring` | Put any carpet on top. Step on the carpet to fly high up. Careful: you take fall damage |
+| Dish Soap / Diskmedel | `algot:soap` | Step on it and you slip and lose 6 hearts |
+
+## Crafting
+| Item | Ingredients |
+|---|---|
+| Scanner | Top and bottom rows: iron ingots. Middle row: glass pane, redstone, glass pane |
+| Dirt Door | 2 dirt + 1 oak door (any layout) |
+| Security Camera | Rows: iron, glass pane, iron / iron, redstone, iron / iron, iron, iron |
+| TV | Rows: iron, iron, iron / 3 glass panes / iron, redstone, iron |
+| Keycard | Iron ingot + redstone + paper |
+| Guard Chicken | Egg + gunpowder + iron ingot |
+| Laser | Rows: iron, redstone, iron / redstone, diamond, redstone / iron, iron, iron |
+| Spring | Rows: 3 iron / slime ball, empty, slime ball / 3 iron |
+| Dish Soap (4) | Glass bottle + slime ball + lime dye |
+
+In creative mode everything is in the inventory. Names are available in English and Swedish.

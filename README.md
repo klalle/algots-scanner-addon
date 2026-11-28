@@ -1,49 +1,57 @@
-# Algots skanner-addon
+# Algot's Scanner Addon
 
-Startpunkt för ett nytt Bedrock-addon: verktyg för att bygga, testa på en lokal server och dela, plus dokumentation över allt vi lärt oss om att skapa block, föremål, djur, projektiler och mer.
+A Minecraft Bedrock addon with a secret dirt door opened by a scanner, security cameras, a guard chicken, lasers, a spring and slippery dish soap.
 
-Ett Minecraft Bedrock-addon: lägg ut en skanner, högerklicka på den (bara du som la ut den) så öppnas en dörr som ser ut som ett jordblock. Bygger på mallrepot `new-addon`.
+## Install
+- **Windows / Android / iOS:** download `scanner.mcaddon` from [Releases](https://github.com/klalle/algots-scanner-addon/releases/latest) and open it with Minecraft.
+- Create a new world, and enable both **Scanner BP** (behavior pack) and **Scanner RP** (resource pack). No experiments are needed.
+- Requires an up-to-date Minecraft Bedrock (1.26 or newer).
 
-## Snabbstart (Windows, PowerShell)
+**Svenska:** ladda ner `scanner.mcaddon`, öppna den med Minecraft, skapa en ny värld och aktivera både beteendepaketet och resurspaketet.
+
+### Android tip
+On some Android devices (for example Samsung tablets), tapping the downloaded file does not offer Minecraft, only Google apps. If that happens:
+1. Install [Cx File Explorer](https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer) from Google Play.
+2. Open the Downloads folder in Cx File Explorer and tap `scanner.mcaddon`.
+3. Choose **Minecraft** when asked which app to open it with.
+
+## What is in it
+| Name (EN / SV) | ID | What it does |
+|---|---|---|
+| Scanner / Skanner | `algot:scanner` | Right-click it (only the player who placed it) to open or close all Dirt Doors within 5 blocks |
+| Dirt Door / Jorddörr | `algot:dirt_door` | Looks like a dirt block, swings open when scanned. Build it two blocks high |
+| Security Camera, TV, Keycard / Övervakningskamera, TV, Nyckelkort | `algot:security_camera`, `algot:tv`, `algot:keycard` | Click a camera with the keycard, then the TV, to link them. Click the TV with the keycard to watch. W = next camera, A/D = turn, sneak = stop |
+| Guard Chicken / Vaktkyckling | `algot:guard_chicken_item` | Stands still and shoots eggs at every player except the one who placed it |
+| Laser | `algot:laser` | Sets anyone crossing the red beam on fire (not the owner) |
+| Spring / Fjäder | `algot:spring` | Put any carpet on top. Step on the carpet to fly high up. Careful: you take fall damage |
+| Dish Soap / Diskmedel | `algot:soap` | Step on it and you slip and lose 6 hearts |
+
+## Crafting
+| Item | Ingredients |
+|---|---|
+| Scanner | Top and bottom rows: iron ingots. Middle row: glass pane, redstone, glass pane |
+| Dirt Door | 2 dirt + 1 oak door (any layout) |
+| Security Camera | Rows: iron, glass pane, iron / iron, redstone, iron / iron, iron, iron |
+| TV | Rows: iron, iron, iron / 3 glass panes / iron, redstone, iron |
+| Keycard | Iron ingot + redstone + paper |
+| Guard Chicken | Egg + gunpowder + iron ingot |
+| Laser | Rows: iron, redstone, iron / redstone, diamond, redstone / iron, iron, iron |
+| Spring | Rows: 3 iron / slime ball, empty, slime ball / 3 iron |
+| Dish Soap (4) | Glass bottle + slime ball + lime dye |
+
+In creative mode everything is in the inventory. Names are available in English and Swedish.
+
+## Development (Windows, PowerShell)
 
 ```powershell
-.\tools\validate.ps1                   # kolla att all JSON är giltig
-.\tools\build.ps1                     # bygger dist\scanner.mcaddon
-.\tools\get-server.ps1 -AcceptEula    # en gång: hämtar Mojangs Bedrock-server till server\ (~80 MB)
-.\tools\server.ps1 restart            # deploya addons + starta servern dold (datorn somnar inte medan den kör)
+.\tools\validate.ps1                  # check JSON and manifests
+.\tools\bump-version.ps1 x.y.z        # always before testing or sharing
+.\tools\build.ps1                     # builds dist\scanner.mcaddon
+.\tools\get-server.ps1 -AcceptEula    # once: downloads Mojang's Bedrock server to server\
+.\tools\server.ps1 restart            # deploy and start the local test server
 ```
-Anslut i Minecraft på `127.0.0.1:19132`. Göra dig själv operatör (behövs för `/give`, `/summon`): se [docs/01-arbetsflode.md](docs/01-arbetsflode.md).
 
-## Mappar
+The addon is in `addons/scanner` (`BP` = behaviour, `RP` = looks). Guides (in Swedish) are in `docs/`.
 
-| Mapp | Innehåll |
-|---|---|
-| `addons/<namn>/BP` | Behavior pack: vad saker *gör* (block, föremål, djur, recept, loot, spawn, script) |
-| `addons/<namn>/RP` | Resource pack: hur saker *ser ut* (modeller, texturer, animationer, namn) |
-| `dev/dev-tools` | Endast för labbservern: alltid dag, spawn-loggar. Delas aldrig |
-| `blockbench/` | Dina `.bbmodel`-källfiler från Blockbench |
-| `templates/` | Färdiga mallar att kopiera in i ett addon |
-| `docs/` | Guider (läs i ordning första gången) |
-| `tools/` | PowerShell-verktyg |
-
-## Dokumentation
-
-1. [Arbetsflöde och server](docs/01-arbetsflode.md)
-2. [Block](docs/02-block.md)
-3. [Föremål och recept](docs/03-foremal-och-recept.md)
-4. [Djur och mobs (entiteter, spawn, loot)](docs/04-djur-och-mobs.md)
-5. [Script API](docs/05-script-api.md)
-6. [Föremål i handen (sköld, vapen) och attachables](docs/06-hallna-foremal.md)
-7. [Översättningar](docs/07-oversattning.md)
-8. [Blockbench](docs/08-blockbench.md)
-9. [Paketera och dela (GitHub, Android)](docs/09-paketera-och-dela.md)
-10. [Felsökning och fällor](docs/10-felsokning.md)
-
-## Byta namn
-1. Byt namn på mappen `addons/example` och ändra `example` i texturnamn (`example_example_block`), identifierare (`example:`), `resource_pack_name` i `terrain_texture.json` och språkfilerna. Sök efter `example` i hela repot.
-2. Ändra `NAMESPACE` i `dev/dev-tools/BP/scripts/main.js`.
-3. Byt **aldrig** UUID:erna i manifesten efter att du delat addonet. Då tror Minecraft att det är ett nytt paket.
-4. Nytt addon helt från början: kopiera `addons/example`, generera nya UUID:er (`[guid]::NewGuid()`) i båda manifesten.
-
-## Licens
-MIT, se `LICENSE`.
+## License
+MIT, see `LICENSE`.
