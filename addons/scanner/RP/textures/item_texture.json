@@ -22,6 +22,15 @@
     },
     "algot_machinegun": {
       "textures": "textures/items/machinegun"
+    },
+    "algot_pistol": {
+      "textures": "textures/items/pistol"
+    },
+    "algot_rifle": {
+      "textures": "textures/items/rifle"
+    },
+    "algot_bullet": {
+      "textures": "textures/items/bullet"
     }
   }
 }

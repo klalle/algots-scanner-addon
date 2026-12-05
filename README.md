@@ -29,6 +29,7 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Turret / Kanon | `algot:turret_item` | Shoots monsters and other players. Owner picks it up with sneak + right-click |
 | Landmine / Mina | `algot:landmine` | Explodes under anyone but the owner. Breaks no blocks |
 | Machine Gun / Kulspruta | `algot:machinegun_item` | Stand behind it, aim and hold sneak to fire. Right-click to pick it up |
+| Pistol, Rifle, Bullet / Pistol, Gevär, Skott | `algot:pistol`, `algot:rifle`, `algot:bullet` | Right-click to shoot. The rifle is slower but hits harder. Both use the same bullets |
 | Toilet, Sewer Pipe / Toalett, Avloppsrör | `algot:toilet`, `algot:sewer_pipe` | Connect pipes to the toilet and right-click it to flush yourself to the far end |
 | Helper Player / Hjälpspelare | `algot:helper_item` | A computer friend that follows you and fights monsters. Right-click for a menu |
 
@@ -53,6 +54,9 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Sewer Pipe (8) | Iron ingot + green dye |
 | Helper Player | Bread + iron ingot + diamond |
 | Machine Gun | Iron block + crossbow + redstone |
+| Pistol | Rows: iron, iron / stick, empty |
+| Rifle | Rows: iron, iron, iron / iron, stick |
+| Bullet (8) | Iron ingot + gunpowder |
 | Fan | 3 iron ingots + redstone |
 | Ventilation Unit | Iron block + 2 redstone + diamond |
 | Air Duct (6) | Iron ingot + glass pane |

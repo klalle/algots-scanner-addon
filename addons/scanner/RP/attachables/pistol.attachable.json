@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "algot:pistol",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/pistol",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.algot_scanner.pistol"
+      },
+      "animations": {
+        "wield": "controller.animation.algot_scanner.gun.wield",
+        "first_person": "animation.algot_scanner.gun.first_person",
+        "third_person": "animation.algot_scanner.gun.third_person"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.mode = math.floor(query.player_level / 1000);",
+          "variable.d0 = math.mod(query.player_level, 10);",
+          "variable.d1 = math.mod(math.floor(query.player_level / 10), 10);",
+          "variable.d2 = math.mod(math.floor(query.player_level / 100), 10);",
+          "variable.rot = query.player_level >= 1000 && variable.mode == 1;",
+          "variable.mov = variable.mode == 2;",
+          "variable.tune_rx = variable.rot ? (variable.d2 - 5) * 15 : 0;",
+          "variable.tune_ry = variable.rot ? (variable.d1 - 5) * 45 : 0;",
+          "variable.tune_rz = variable.rot ? (variable.d0 - 5) * 15 : 0;",
+          "variable.tune_px = variable.mov ? (variable.d2 - 5) * 2 : 0;",
+          "variable.tune_py = variable.mov ? (variable.d1 - 5) * 2 : 0;",
+          "variable.tune_pz = variable.mov ? (variable.d0 - 5) * 2 : 0;"
+        ],
+        "animate": [
+          "wield"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

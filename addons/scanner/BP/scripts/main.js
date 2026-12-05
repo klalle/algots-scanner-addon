@@ -4,6 +4,7 @@ import "./meat_trees.js";
 import "./codelock.js";
 import "./weapons.js";
 import "./machinegun.js";
+import "./guns.js";
 import "./toilet.js";
 import "./helper.js";
 import "./cameras.js";

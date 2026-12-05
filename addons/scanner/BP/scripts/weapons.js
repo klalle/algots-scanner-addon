@@ -104,7 +104,8 @@ world.afterEvents.projectileHitEntity.subscribe((ev) => {
   try {
     if (ev.projectile.typeId !== SHOT) return;
     const hit = ev.getEntityHit()?.entity;
-    if (!hit?.getComponent("minecraft:health")) return;
+    // Målet kan redan vara borta när händelsen kommer (många skott på samma mål).
+    if (!hit?.isValid || !hit.getComponent("minecraft:health")) return;
     const shooter = ev.source;
     hit.applyDamage(DAMAGE, {
       cause: EntityDamageCause.entityAttack,
@@ -156,6 +157,7 @@ system.runInterval(() => {
           (e) =>
             e.id !== m.owner &&
             e.getComponent("minecraft:health") &&
+            !e.getComponent("minecraft:projectile") && // skott som flyger förbi utlöser inte
             Math.floor(e.location.x) === m.x &&
             Math.floor(e.location.z) === m.z &&
             Math.abs(e.location.y - m.y) < 0.6,

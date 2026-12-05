@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.algot_scanner.gun.wield": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            {
+              "first_person": "c.is_first_person"
+            },
+            {
+              "third_person": "!c.is_first_person"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

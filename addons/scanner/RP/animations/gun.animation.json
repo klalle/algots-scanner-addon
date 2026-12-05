@@ -1,0 +1,100 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.algot_scanner.gun.first_person": {
+      "loop": true,
+      "bones": {
+        "pole": {
+          "position": [
+            "-9.0 + variable.tune_px",
+            "-5.0 + variable.tune_py",
+            "-2.0 + variable.tune_pz"
+          ],
+          "rotation": [
+            152.0,
+            -9.0,
+            25.0
+          ]
+        },
+        "tilt": {
+          "rotation": [
+            0,
+            -45,
+            0
+          ]
+        },
+        "tune_x": {
+          "rotation": [
+            "variable.tune_rx",
+            0,
+            0
+          ]
+        },
+        "tune_z": {
+          "rotation": [
+            0,
+            0,
+            "variable.tune_rz"
+          ]
+        },
+        "spin": {
+          "rotation": [
+            0,
+            "variable.tune_ry",
+            0
+          ]
+        }
+      }
+    },
+    "animation.algot_scanner.gun.third_person": {
+      "loop": true,
+      "bones": {
+        "pole": {
+          "position": [
+            "5.5 + variable.tune_px",
+            "-6.5 + variable.tune_py",
+            "-10.5 + variable.tune_pz"
+          ],
+          "rotation": [
+            97.0,
+            -1.5,
+            -49.0
+          ]
+        },
+        "tilt": {
+          "rotation": [
+            -45,
+            60,
+            0
+          ]
+        },
+        "tune_x": {
+          "rotation": [
+            "45 + variable.tune_rx",
+            0,
+            0
+          ]
+        },
+        "tune_z": {
+          "rotation": [
+            0,
+            0,
+            "variable.tune_rz"
+          ]
+        },
+        "spin": {
+          "position": [
+            0,
+            8,
+            0
+          ],
+          "rotation": [
+            0,
+            "variable.tune_ry",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

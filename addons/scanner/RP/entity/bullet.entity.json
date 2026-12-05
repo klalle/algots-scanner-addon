@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "algot:bullet",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/bullet"
+      },
+      "geometry": {
+        "default": "geometry.algot_scanner.bullet"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}
