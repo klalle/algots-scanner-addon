@@ -11,17 +11,11 @@
     "algot_code_chest": {
       "textures": "textures/items/code_chest"
     },
-    "algot_turret": {
-      "textures": "textures/items/turret"
-    },
     "algot_helper": {
       "textures": "textures/items/helper"
     },
     "algot_magnifying_glass": {
       "textures": "textures/items/magnifying_glass"
-    },
-    "algot_machinegun": {
-      "textures": "textures/items/machinegun"
     },
     "algot_pistol": {
       "textures": "textures/items/pistol"

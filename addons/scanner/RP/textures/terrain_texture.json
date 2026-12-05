@@ -63,6 +63,12 @@
     },
     "algot_meat_sapling": {
       "textures": "textures/blocks/meat_sapling"
+    },
+    "algot_turret": {
+      "textures": "textures/blocks/turret"
+    },
+    "algot_machinegun": {
+      "textures": "textures/blocks/machinegun"
     }
   }
 }

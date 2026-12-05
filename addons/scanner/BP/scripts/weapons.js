@@ -1,119 +1,94 @@
 import { world, system, EntityDamageCause } from "@minecraft/server";
-import { posKey, table, give, onPlaceItem, keepStraight } from "./util.js";
+import { posKey, table } from "./util.js";
+import { aimBlock, muzzle, shootRay } from "./gunblock.js";
 
 // Placerbara vapen:
-//  - Kanon (algot:turret): står still och skjuter på monster och på alla spelare utom ägaren.
+//  - Kanon (blocket algot:turret): står still och skjuter på monster och på alla spelare utom ägaren.
 //  - Mina (algot:landmine): smäller när någon annan än ägaren går på den. Förstör inga block.
 
 const TURRET = "algot:turret";
-const TURRET_ITEM = "algot:turret_item";
-const SHOT = "algot:turret_shot";
-const MINE = "algot:landmine";
 const RANGE = 16;
 const COOLDOWN = 20;
 const DAMAGE = 5;
+const HEIGHT = 0.8;
+const MINE = "algot:landmine";
 const MINE_POWER = 2.5;
-const DIMENSIONS = ["overworld", "nether", "the_end"];
 
 const mines = table("scanner:mines"); // plats -> { dim, x, y, z, owner }
+const turrets = table("scanner:turrets"); // plats -> { dim, x, y, z, owner }
 const lastShot = new Map();
-keepStraight(SHOT);
 
-onPlaceItem(TURRET_ITEM, (player, target) => {
-  const l = target.location;
-  const t = target.dimension.spawnEntity(TURRET, { x: l.x + 0.5, y: l.y, z: l.z + 0.5 });
-  t.setDynamicProperty("owner", player.id);
-  target.dimension.playSound("random.anvil_land", t.location);
-  return true;
+export function addTurret(block, owner, view) {
+  const all = turrets.load();
+  const l = block.location;
+  all[posKey(block.dimension.id, l)] = { dim: block.dimension.id, x: l.x, y: l.y, z: l.z, owner };
+  turrets.save(all);
+  aimBlock(block, view);
+}
+
+world.afterEvents.playerPlaceBlock.subscribe((ev) => {
+  if (ev.block.typeId === TURRET) addTurret(ev.block, ev.player.id, ev.player.getViewDirection());
 });
 
-// Ägaren plockar upp sin kanon med smyg + högerklick.
-world.beforeEvents.playerInteractWithEntity.subscribe((ev) => {
-  const { target, player } = ev;
-  if (target.typeId !== TURRET || !player.isSneaking) return;
-  if (target.getDynamicProperty("owner") !== player.id) return;
-  ev.cancel = true;
-  system.run(() => {
-    if (!target.isValid) return;
-    target.remove();
-    give(player, TURRET_ITEM);
-  });
-});
-
-function clearSight(dim, from, to) {
-  const d = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z };
-  const len = Math.hypot(d.x, d.y, d.z);
+function clearSight(dim, shot) {
   try {
-    return !dim.getBlockFromRay(from, { x: d.x / len, y: d.y / len, z: d.z / len }, { maxDistance: Math.max(0, len - 0.5) });
+    return !dim.getBlockFromRay(shot.from, shot.dir, { maxDistance: shot.distance, includePassableBlocks: false });
   } catch {
     return true;
   }
 }
 
-function aimAndFire(turret) {
+function aimAndFire(key, block, owner) {
   const now = system.currentTick;
-  if (now - (lastShot.get(turret.id) ?? -1000) < COOLDOWN) return;
-  const owner = turret.getDynamicProperty("owner");
-  const dim = turret.dimension;
-  const loc = turret.location;
-  const origin = { x: loc.x, y: loc.y + 0.8, z: loc.z };
+  if (now - (lastShot.get(key) ?? -1000) < COOLDOWN) return;
+  const dim = block.dimension;
+  const loc = { x: block.location.x + 0.5, y: block.location.y, z: block.location.z + 0.5 };
   const near = { location: loc, maxDistance: RANGE };
   const targets = [
     ...dim.getEntities({ ...near, families: ["monster"] }),
-    ...dim.getPlayers(near).filter((p) => p.id !== owner && String(p.getGameMode()).toLowerCase() !== "spectator"),
+    ...dim.getPlayers(near).filter((p) => p.id !== owner && !["creative", "spectator"].includes(String(p.getGameMode()).toLowerCase())),
   ];
   const dist = (e) => Math.hypot(e.location.x - loc.x, e.location.y - loc.y, e.location.z - loc.z);
   targets.sort((a, b) => dist(a) - dist(b));
   for (const t of targets) {
     const head = t.getHeadLocation();
-    const aim = { x: head.x, y: head.y - 0.3, z: head.z };
-    if (!clearSight(dim, origin, aim)) continue;
-    lastShot.set(turret.id, now);
-    turret.teleport(loc, { facingLocation: aim });
-    const d = { x: aim.x - origin.x, y: aim.y - origin.y, z: aim.z - origin.z };
-    const len = Math.hypot(d.x, d.y, d.z);
-    const dir = { x: d.x / len, y: d.y / len, z: d.z / len };
-    const shot = dim.spawnEntity(SHOT, { x: origin.x + dir.x * 0.9, y: origin.y + dir.y * 0.9, z: origin.z + dir.z * 0.9 });
-    const proj = shot.getComponent("minecraft:projectile");
-    proj.owner = turret;
-    proj.shoot(dir);
+    const shot = muzzle(block, HEIGHT, { x: head.x, y: head.y - 0.3, z: head.z });
+    if (!clearSight(dim, shot)) continue;
+    lastShot.set(key, now);
+    aimBlock(block, shot.dir);
+    shootRay(dim, shot.from, shot.dir, shot.distance, undefined); // bara spåret
+    t.applyDamage(DAMAGE, { cause: EntityDamageCause.entityAttack });
     dim.playSound("crossbow.shoot", loc);
     return;
   }
 }
 
 system.runInterval(() => {
-  for (const id of DIMENSIONS) {
-    let turrets = [];
+  const all = turrets.load();
+  let changed = false;
+  for (const [key, t] of Object.entries(all)) {
     try {
-      turrets = world.getDimension(id).getEntities({ type: TURRET });
-    } catch {
-      continue;
-    }
-    for (const t of turrets) {
-      try {
-        aimAndFire(t);
-      } catch (e) {
-        console.warn(`turret: ${e}`);
+      const block = world.getDimension(t.dim).getBlock(t);
+      if (!block) continue;
+      if (block.typeId !== TURRET) {
+        delete all[key];
+        changed = true;
+        continue;
       }
+      aimAndFire(key, block, t.owner);
+    } catch (e) {
+      if (!String(e).includes("Unloaded")) console.warn(`turret: ${e}`);
     }
   }
+  if (changed) turrets.save(all);
 }, 5);
 
-world.afterEvents.projectileHitEntity.subscribe((ev) => {
-  try {
-    if (ev.projectile.typeId !== SHOT) return;
-    const hit = ev.getEntityHit()?.entity;
-    // Målet kan redan vara borta när händelsen kommer (många skott på samma mål).
-    if (!hit?.isValid || !hit.getComponent("minecraft:health")) return;
-    const shooter = ev.source;
-    hit.applyDamage(DAMAGE, {
-      cause: EntityDamageCause.entityAttack,
-      ...(shooter?.isValid ? { damagingEntity: shooter } : {}),
-    });
-  } catch (e) {
-    console.warn(`turret: träff ${e}`);
-  }
+// Testkrok utan spelare: /scriptevent algot:turret_test x y z  - registrerar kanonen på platsen.
+system.afterEvents.scriptEventReceive.subscribe((ev) => {
+  if (ev.id !== "algot:turret_test") return;
+  const [x, y, z] = ev.message.split(" ").map(Number);
+  const block = world.getDimension("overworld").getBlock({ x, y, z });
+  if (block?.typeId === TURRET) addTurret(block, "test", { x: 1, y: 0, z: 0 });
 });
 
 // ---------- minor ----------

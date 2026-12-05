@@ -26,9 +26,9 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Spring / Fjäder | `algot:spring` | Put any carpet on top. Step on the carpet to fly high up. Careful: you take fall damage |
 | Dish Soap / Diskmedel | `algot:soap` | Step on it and you slip and lose 6 hearts |
 | Code Door, Code Hatch, Code Chest / Koddörr, Kodlucka, Kodkista | `algot:code_door`, `algot:code_hatch`, `algot:code_chest_item` | Choose a code when you place it. Everyone must type it to open. Owner: sneak + right-click to change the code |
-| Turret / Kanon | `algot:turret_item` | Shoots monsters and other players. Owner picks it up with sneak + right-click |
+| Turret / Kanon | `algot:turret` | A block that shoots monsters and other players. Break it to pick it up |
 | Landmine / Mina | `algot:landmine` | Explodes under anyone but the owner. Breaks no blocks |
-| Machine Gun / Kulspruta | `algot:machinegun_item` | Stand behind it, aim and hold sneak to fire. Right-click to pick it up |
+| Machine Gun / Kulspruta | `algot:machinegun` | A block. Stand behind it, aim and hold sneak to fire. Break it to pick it up |
 | Pistol, Rifle, Bullet / Pistol, Gevär, Skott | `algot:pistol`, `algot:rifle`, `algot:bullet` | Right-click to shoot. The rifle is slower but hits harder. Both use the same bullets |
 | Toilet, Sewer Pipe / Toalett, Avloppsrör | `algot:toilet`, `algot:sewer_pipe` | Connect pipes to the toilet and right-click it to flush yourself to the far end |
 | Helper Player / Hjälpspelare | `algot:helper_item` | A computer friend that follows you and fights monsters. Right-click for a menu |
@@ -72,7 +72,7 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 
 Needs difficulty Easy or higher. With cheats: `/scriptevent algot:day 15`, `/scriptevent algot:apocalypse off`.
 
-**Meat trees** hide in forests and attack if you get too close. Look carefully through a Magnifying Glass to see their eyes and mouth.
+**Meat trees** look exactly like ordinary trees in forests and attack if you get too close. Click a trunk with a Magnifying Glass from a few blocks away to look for eyes and a mouth. Bone meal makes a Meat Tree Sapling grow at once.
 
 In creative mode everything is in the inventory. Names are available in English and Swedish.
 

@@ -2,7 +2,7 @@
   "format_version": "1.20.10",
   "minecraft:recipe_shapeless": {
     "description": {
-      "identifier": "algot:turret_item"
+      "identifier": "algot:machinegun"
     },
     "tags": [
       "crafting_table"
@@ -12,7 +12,7 @@
         "item": "minecraft:iron_block"
       },
       {
-        "item": "minecraft:dispenser"
+        "item": "minecraft:crossbow"
       },
       {
         "item": "minecraft:redstone"
@@ -24,8 +24,7 @@
       }
     ],
     "result": {
-      "item": "algot:turret_item",
-      "count": 1
+      "item": "algot:machinegun"
     }
   }
 }
