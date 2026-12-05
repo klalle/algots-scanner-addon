@@ -19,6 +19,9 @@
     },
     "algot_magnifying_glass": {
       "textures": "textures/items/magnifying_glass"
+    },
+    "algot_machinegun": {
+      "textures": "textures/items/machinegun"
     }
   }
 }

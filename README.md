@@ -28,6 +28,7 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Code Door, Code Hatch, Code Chest / Koddörr, Kodlucka, Kodkista | `algot:code_door`, `algot:code_hatch`, `algot:code_chest_item` | Choose a code when you place it. Everyone must type it to open. Owner: sneak + right-click to change the code |
 | Turret / Kanon | `algot:turret_item` | Shoots monsters and other players. Owner picks it up with sneak + right-click |
 | Landmine / Mina | `algot:landmine` | Explodes under anyone but the owner. Breaks no blocks |
+| Machine Gun / Kulspruta | `algot:machinegun_item` | Stand behind it, aim and hold sneak to fire. Right-click to pick it up |
 | Toilet, Sewer Pipe / Toalett, Avloppsrör | `algot:toilet`, `algot:sewer_pipe` | Connect pipes to the toilet and right-click it to flush yourself to the far end |
 | Helper Player / Hjälpspelare | `algot:helper_item` | A computer friend that follows you and fights monsters. Right-click for a menu |
 
@@ -52,6 +53,7 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Sewer Pipe (8) | Iron ingot + green dye |
 | Helper Player | Bread + iron ingot + diamond |
 
+| Machine Gun | Iron block + crossbow + redstone |
 | Fan | 3 iron ingots + redstone |
 | Ventilation Unit | Iron block + 2 redstone + diamond |
 | Air Duct (6) | Iron ingot + glass pane |

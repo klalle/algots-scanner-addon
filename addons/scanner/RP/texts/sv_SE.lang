@@ -95,3 +95,7 @@ tile.algot:meat_sapling.name=Köttträdsplanta
 entity.algot:meat_tree.name=Köttätande träd
 item.spawn_egg.entity.algot:meat_tree.name=Ägg: köttätande träd
 algot.tree.seen=§cDet har två ögon och en mun!
+item.algot:machinegun_item.name=Kulspruta
+entity.algot:machinegun.name=Kulspruta
+algot.mg.hint=Ställ dig bakom kulsprutan, sikta och håll SMYG för att skjuta. Högerklicka för att plocka upp den.
+algot.mg.not_yours=§cDet här är någon annans kulspruta

@@ -95,3 +95,7 @@ tile.algot:meat_sapling.name=Meat Tree Sapling
 entity.algot:meat_tree.name=Meat Tree
 item.spawn_egg.entity.algot:meat_tree.name=Spawn Meat Tree
 algot.tree.seen=§cIt has two eyes and a mouth!
+item.algot:machinegun_item.name=Machine Gun
+entity.algot:machinegun.name=Machine Gun
+algot.mg.hint=Stand behind the gun, aim and hold SNEAK to fire. Right-click to pick it up.
+algot.mg.not_yours=§cThis is someone else's machine gun
