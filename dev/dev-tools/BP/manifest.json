@@ -2,7 +2,7 @@
   "format_version": 2,
   "header": {
     "name": "Dev Tools (endast labbserver)",
-    "description": "Alltid dag, klart väder och felsökningsloggar under utveckling. Ska INTE delas.",
+    "description": "Klart väder och felsökningsloggar under utveckling. Ska INTE delas.",
     "uuid": "12083664-6284-4e65-9ee5-58146b6fd7f2",
     "version": [1, 0, 0],
     "min_engine_version": [1, 21, 0]

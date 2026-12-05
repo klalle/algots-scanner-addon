@@ -27,7 +27,7 @@ switch ($Command) {
     Set-Prop 'server-name' 'Labb-server'
     Set-Prop 'level-name' 'labb'
     Set-Prop 'gamemode' 'creative'
-    Set-Prop 'difficulty' 'peaceful'
+    Set-Prop 'difficulty' 'easy'
     Set-Prop 'allow-cheats' 'true'
     Set-Prop 'online-mode' 'true'
     Set-Prop 'allow-list' 'false'
@@ -53,7 +53,7 @@ switch ($Command) {
       }
       Write-Host "Kopierade $a"
     }
-    # Dev-only pack (alltid dag m.m.), delas aldrig: ligger i dev/, inte addons/
+    # Dev-only pack (klart väder, loggar), delas aldrig: ligger i dev/, inte addons/
     $devSrc = "$root\dev\dev-tools\BP"
     if (Test-Path $devSrc) {
       $dst = Join-Path $srv 'behavior_packs\dev-tools_BP'

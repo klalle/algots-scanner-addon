@@ -4,10 +4,11 @@ import { world, system } from "@minecraft/server";
 // Ändra till din egen namnrymd för att logga dina entiteter:
 const NAMESPACE = "algot:";
 
-// Alltid dag + klart väder. Körs vid start och återställs varje minut.
-function setDaytime() {
+// Tiden går som vanligt (överlevnadsläget räknar dagar), men vädret hålls klart.
+// gamerule sparas i världen, därför slås dygnet på uttryckligen. Körs vid start och varje minut.
+function setWorldRules() {
   const overworld = world.getDimension("overworld");
-  for (const cmd of ["gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "time set day", "weather clear"]) {
+  for (const cmd of ["gamerule doDaylightCycle true", "gamerule doWeatherCycle false", "weather clear"]) {
     try {
       overworld.runCommand(cmd);
     } catch (e) {
@@ -17,7 +18,12 @@ function setDaytime() {
 }
 
 world.afterEvents.worldLoad.subscribe(() => {
-  setDaytime();
+  setWorldRules();
+  try {
+    console.warn(`dev-tools: svårighet=${world.getDifficulty()} dag=${world.getDay()} tid=${world.getTimeOfDay()}`);
+  } catch (e) {
+    console.warn(`dev-tools: kunde inte läsa svårighet/tid: ${e}`);
+  }
   try {
     world.gameRules.doMobSpawning = true;
     console.warn(`dev-tools: doMobSpawning=${world.gameRules.doMobSpawning}`);
@@ -25,7 +31,9 @@ world.afterEvents.worldLoad.subscribe(() => {
     console.warn(`dev-tools: kunde inte läsa/sätta doMobSpawning: ${e}`);
   }
 });
-system.runInterval(setDaytime, 20 * 60);
+system.runInterval(setWorldRules, 20 * 60);
+// Visar i loggen att klockan faktiskt går.
+system.runTimeout(() => console.warn(`dev-tools: efter 10 s: dag=${world.getDay()} tid=${world.getTimeOfDay()}`), 200);
 
 // Felsökning av spawn: var står spelaren, vilka djur finns nära och vilken terräng omger hen?
 // (Ytblock som gräs, löv, sand eller snö visar ungefär vilket biom det är. Loggas var 30:e sekund.)
