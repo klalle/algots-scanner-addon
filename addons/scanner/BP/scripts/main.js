@@ -1,4 +1,8 @@
 import { world, system } from "@minecraft/server";
+import "./codelock.js";
+import "./weapons.js";
+import "./toilet.js";
+import "./helper.js";
 import "./cameras.js";
 import "./guard_chicken.js";
 import "./laser.js";

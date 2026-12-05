@@ -1,6 +1,6 @@
 # Algot's Scanner Addon
 
-A Minecraft Bedrock addon with a secret dirt door opened by a scanner, security cameras, a guard chicken, lasers, a spring and slippery dish soap.
+A Minecraft Bedrock addon with a secret dirt door opened by a scanner, security cameras, a guard chicken, lasers, a spring, slippery dish soap, code locks, turrets, landmines, a flushable toilet and a helper player.
 
 ## Install
 - **Windows / Android / iOS:** download `scanner.mcaddon` from [Releases](https://github.com/klalle/algots-scanner-addon/releases/latest) and open it with Minecraft.
@@ -25,6 +25,11 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Laser | `algot:laser` | Sets anyone crossing the red beam on fire (not the owner) |
 | Spring / Fjäder | `algot:spring` | Put any carpet on top. Step on the carpet to fly high up. Careful: you take fall damage |
 | Dish Soap / Diskmedel | `algot:soap` | Step on it and you slip and lose 6 hearts |
+| Code Door, Code Hatch, Code Chest / Koddörr, Kodlucka, Kodkista | `algot:code_door`, `algot:code_hatch`, `algot:code_chest_item` | Choose a code when you place it. Everyone must type it to open. Owner: sneak + right-click to change the code |
+| Turret / Kanon | `algot:turret_item` | Shoots monsters and other players. Owner picks it up with sneak + right-click |
+| Landmine / Mina | `algot:landmine` | Explodes under anyone but the owner. Breaks no blocks |
+| Toilet, Sewer Pipe / Toalett, Avloppsrör | `algot:toilet`, `algot:sewer_pipe` | Connect pipes to the toilet and right-click it to flush yourself to the far end |
+| Helper Player / Hjälpspelare | `algot:helper_item` | A computer friend that follows you and fights monsters. Right-click for a menu |
 
 ## Crafting
 | Item | Ingredients |
@@ -38,6 +43,14 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Laser | Rows: iron, redstone, iron / redstone, diamond, redstone / iron, iron, iron |
 | Spring | Rows: 3 iron / slime ball, empty, slime ball / 3 iron |
 | Dish Soap (4) | Glass bottle + slime ball + lime dye |
+| Code Door | Iron door + redstone + paper |
+| Code Hatch | Oak trapdoor + redstone + paper |
+| Code Chest | Chest + redstone + paper |
+| Turret | Iron block + dispenser + redstone |
+| Landmine (2) | Gunpowder + iron ingot + stone pressure plate |
+| Toilet | 2 quartz + water bucket |
+| Sewer Pipe (8) | Iron ingot + green dye |
+| Helper Player | Bread + iron ingot + diamond |
 
 In creative mode everything is in the inventory. Names are available in English and Swedish.
 

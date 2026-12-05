@@ -12,7 +12,9 @@
         "width": 0.25,
         "height": 0.25
       },
-      "minecraft:physics": {},
+      "minecraft:physics": {
+        "has_gravity": false
+      },
       "minecraft:pushable": {
         "is_pushable": false,
         "is_pushable_by_piston": true
@@ -27,7 +29,7 @@
           "remove_on_hit": {}
         },
         "power": 1.4,
-        "gravity": 0.03,
+        "gravity": 0,
         "uncertainty_base": 0,
         "uncertainty_multiplier": 0,
         "anchor": 1,

@@ -7,6 +7,15 @@
     },
     "algot_guard_chicken": {
       "textures": "textures/items/guard_chicken"
+    },
+    "algot_code_chest": {
+      "textures": "textures/items/code_chest"
+    },
+    "algot_turret": {
+      "textures": "textures/items/turret"
+    },
+    "algot_helper": {
+      "textures": "textures/items/helper"
     }
   }
 }

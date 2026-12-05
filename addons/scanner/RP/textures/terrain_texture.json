@@ -33,6 +33,21 @@
     },
     "algot_soap": {
       "textures": "textures/blocks/soap"
+    },
+    "algot_code_door": {
+      "textures": "textures/blocks/code_door"
+    },
+    "algot_code_hatch": {
+      "textures": "textures/blocks/code_hatch"
+    },
+    "algot_landmine": {
+      "textures": "textures/blocks/landmine"
+    },
+    "algot_toilet": {
+      "textures": "textures/blocks/toilet"
+    },
+    "algot_sewer_pipe": {
+      "textures": "textures/blocks/sewer_pipe"
     }
   }
 }

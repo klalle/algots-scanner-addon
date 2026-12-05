@@ -1,4 +1,5 @@
 import { world, system, EntityDamageCause } from "@minecraft/server";
+import { keepStraight } from "./util.js";
 
 // Vaktkyckling (algot:guard_chicken): står stilla och skjuter ägg (algot:egg_shot) på alla spelare
 // utom den som satte ut den. Utsätts med föremålet algot:guard_chicken_item (högerklick på ett block).
@@ -102,7 +103,7 @@ function guard(chicken) {
   chicken.teleport(loc, { facingLocation: aim });
   const dx = aim.x - origin.x;
   const dz = aim.z - origin.z;
-  const dy = aim.y - origin.y + bestD * 0.02; // lite uppåt mot tyngdkraften
+  const dy = aim.y - origin.y;
   const len = Math.hypot(dx, dy, dz);
   const dir = { x: dx / len, y: dy / len, z: dz / len };
   const egg = dim.spawnEntity(SHOT, { x: origin.x + dir.x * 0.6, y: origin.y + dir.y * 0.6, z: origin.z + dir.z * 0.6 });
@@ -145,3 +146,5 @@ world.afterEvents.projectileHitEntity.subscribe((ev) => {
     console.warn(`guard_chicken: träff ${e}`);
   }
 });
+
+keepStraight(SHOT);

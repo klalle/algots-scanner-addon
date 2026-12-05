@@ -1,0 +1,40 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "algot:landmine",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:map_color": "#3f4a30",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "algot_landmine",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": "geometry.algot_landmine",
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          3,
+          10
+        ]
+      }
+    }
+  }
+}

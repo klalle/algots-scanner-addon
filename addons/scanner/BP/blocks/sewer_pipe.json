@@ -1,0 +1,40 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "algot:sewer_pipe",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 10
+      },
+      "minecraft:map_color": "#4d6150",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "algot_sewer_pipe",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:geometry": "geometry.algot_sewer_pipe",
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          2,
+          -6
+        ],
+        "size": [
+          12,
+          12,
+          12
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "algot:helper",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/helper"
+      },
+      "geometry": {
+        "default": "geometry.algot_helper"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "walk": "animation.algot_helper.walk"
+      },
+      "scripts": {
+        "animate": [
+          "walk"
+        ]
+      }
+    }
+  }
+}
