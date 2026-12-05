@@ -52,7 +52,6 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Toilet | 2 quartz + water bucket |
 | Sewer Pipe (8) | Iron ingot + green dye |
 | Helper Player | Bread + iron ingot + diamond |
-
 | Machine Gun | Iron block + crossbow + redstone |
 | Fan | 3 iron ingots + redstone |
 | Ventilation Unit | Iron block + 2 redstone + diamond |
