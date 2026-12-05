@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "algot:ventilation",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 15
+      },
+      "minecraft:map_color": "#6f8fa8",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "algot_ventilation",
+          "render_method": "alpha_test"
+        }
+      }
+    }
+  }
+}

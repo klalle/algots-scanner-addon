@@ -1,0 +1,38 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.algot_mutant.walk": {
+      "loop": true,
+      "bones": {
+        "rightArm": {
+          "rotation": [
+            "-80.0 + math.cos(query.life_time * 400.0) * 30.0 * 0.3",
+            0,
+            0
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-80.0 - math.cos(query.life_time * 400.0) * 30.0 * 0.3",
+            0,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "math.cos(query.life_time * 400.0) * 30.0",
+            0,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-(math.cos(query.life_time * 400.0) * 30.0)",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -16,6 +16,9 @@
     },
     "algot_helper": {
       "textures": "textures/items/helper"
+    },
+    "algot_magnifying_glass": {
+      "textures": "textures/items/magnifying_glass"
     }
   }
 }

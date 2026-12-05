@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "algot:meat_tree",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/meat_tree"
+      },
+      "geometry": {
+        "default": "geometry.algot_meat_tree"
+      },
+      "animations": {
+        "attack": "animation.algot_meat_tree.attack"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#6b5232",
+        "overlay_color": "#a02828"
+      }
+    }
+  }
+}

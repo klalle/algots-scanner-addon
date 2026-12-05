@@ -52,6 +52,23 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 | Sewer Pipe (8) | Iron ingot + green dye |
 | Helper Player | Bread + iron ingot + diamond |
 
+| Fan | 3 iron ingots + redstone |
+| Ventilation Unit | Iron block + 2 redstone + diamond |
+| Air Duct (6) | Iron ingot + glass pane |
+| Magnifying Glass | Spyglass on top of 2 sticks (one column) |
+| Meat Tree Sapling | Any common sapling + rotten flesh |
+
+## Survival mode (starts by itself)
+| Day | What happens |
+|---|---|
+| 10 | A short "film" on your screen: mutated monsters are coming. You have 5 days to secure your house |
+| 15 | Mutant waves, stronger every day. Runners from day 17, wall-smashing Brutes from day 20, Giants from day 30 |
+| 25 | Toxic smoke. Stay near a **Fan** or a **Ventilation Unit** (extend it with Air Ducts) |
+
+Needs difficulty Easy or higher. With cheats: `/scriptevent algot:day 15`, `/scriptevent algot:apocalypse off`.
+
+**Meat trees** hide in forests and attack if you get too close. Look carefully through a Magnifying Glass to see their eyes and mouth.
+
 In creative mode everything is in the inventory. Names are available in English and Swedish.
 
 ## Development (Windows, PowerShell)

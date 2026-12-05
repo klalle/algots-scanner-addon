@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "algot:mutant_runner",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mutant_runner"
+      },
+      "geometry": {
+        "default": "geometry.algot_mutant"
+      },
+      "animations": {
+        "walk": "animation.algot_mutant.walk"
+      },
+      "scripts": {
+        "animate": [
+          "walk"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#4c7a38",
+        "overlay_color": "#b03030"
+      }
+    }
+  }
+}

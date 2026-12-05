@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "algot:magnifying_glass"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "K",
+      "P",
+      "P"
+    ],
+    "key": {
+      "K": {
+        "item": "minecraft:spyglass"
+      },
+      "P": {
+        "item": "minecraft:stick"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:spyglass"
+      }
+    ],
+    "result": {
+      "item": "algot:magnifying_glass"
+    }
+  }
+}

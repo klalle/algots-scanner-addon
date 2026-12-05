@@ -48,6 +48,21 @@
     },
     "algot_sewer_pipe": {
       "textures": "textures/blocks/sewer_pipe"
+    },
+    "algot_fan_front": {
+      "textures": "textures/blocks/fan_front"
+    },
+    "algot_fan_side": {
+      "textures": "textures/blocks/fan_side"
+    },
+    "algot_ventilation": {
+      "textures": "textures/blocks/ventilation"
+    },
+    "algot_air_duct": {
+      "textures": "textures/blocks/air_duct"
+    },
+    "algot_meat_sapling": {
+      "textures": "textures/blocks/meat_sapling"
     }
   }
 }

@@ -1,4 +1,6 @@
 import { world, system } from "@minecraft/server";
+import "./apocalypse.js";
+import "./meat_trees.js";
 import "./codelock.js";
 import "./weapons.js";
 import "./toilet.js";
