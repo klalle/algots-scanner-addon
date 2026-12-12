@@ -68,7 +68,7 @@ On some Android devices (for example Samsung tablets), tapping the downloaded fi
 |---|---|
 | 10 | A short "film" on your screen: mutated monsters are coming. You have 5 days to secure your house |
 | 15 | Mutant waves, stronger every day. Runners from day 17, wall-smashing Brutes from day 20, Giants from day 30 |
-| 25 | Toxic smoke. Stay near a **Fan** or a **Ventilation Unit** (extend it with Air Ducts) |
+| 25 | Toxic smoke, but only at night. Stay near a **Fan** or a **Ventilation Unit** (extend it with Air Ducts) |
 
 Needs difficulty Easy or higher. With cheats: `/scriptevent algot:day 15`, `/scriptevent algot:apocalypse off`.
 

@@ -5,7 +5,7 @@ import { playFilm } from "./film.js";
 // Överlevnadsläget:
 //   dag 10  en film spelas upp: mutanterna är på väg. 5 dagar att säkra huset.
 //   dag 15  mutanterna kommer, i vågor. Varje dag blir det svårare, och nya sorter dyker upp.
-//   dag 25  giftig rök. Man måste vara nära en fläkt eller ventilation.
+//   dag 25  giftig rök, men bara på natten. Man måste vara nära en fläkt eller ventilation.
 //
 // Kommandon (kräver fusk):
 //   /scriptevent algot:day 15        hoppa till en dag
@@ -48,6 +48,11 @@ function currentDay() {
 function setDay(day) {
   world.setDynamicProperty("apoc:start", world.getDay() - day);
   world.setDynamicProperty("apoc:announced", undefined);
+}
+
+// Natt: samma tider som monstervågorna räknar.
+export function isNight(time = world.getTimeOfDay()) {
+  return time > 12500 && time < 23500;
 }
 
 const enabled = () => world.getDynamicProperty("apoc:off") !== true;
@@ -159,8 +164,7 @@ system.runInterval(() => {
   if (!enabled()) return;
   const day = currentDay();
   if (day < ATTACK_DAY) return;
-  const time = world.getTimeOfDay();
-  const night = time > 12500 && time < 23500;
+  const night = isNight();
   if (system.currentTick - lastWave < (night ? NIGHT_WAVE_TICKS : DAY_WAVE_TICKS)) return;
   lastWave = system.currentTick;
   for (const p of world.getAllPlayers()) {
@@ -310,7 +314,7 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
 let smokeRound = 0;
 system.runInterval(() => {
   const day = currentDay();
-  const active = enabled() && day >= SMOKE_DAY;
+  const active = enabled() && day >= SMOKE_DAY && isNight();
   if (!active && fogged.size === 0) return;
   smokeRound++;
   const zones = active ? cleanZones() : [];
@@ -319,7 +323,7 @@ system.runInterval(() => {
       const mode = String(p.getGameMode()).toLowerCase();
       const clean = !active || p.dimension.id !== "minecraft:overworld" || isClean(zones, p.dimension.id, p.location);
       if (clean) {
-        if (fogged.has(p.id)) say(p, "algot.smoke.clean");
+        if (fogged.has(p.id)) say(p, enabled() && day >= SMOKE_DAY && !isNight() ? "algot.smoke.gone" : "algot.smoke.clean");
         fog(p, false);
         continue;
       }
